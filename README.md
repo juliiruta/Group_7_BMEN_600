@@ -1,4 +1,4 @@
-# BMEN 600 — ECM gene expression across contraceptive types
+# BMEN 600 — ECM Gene Expression Across Contraceptive Types
 
 **Microarray Analysis of Cervical and Endometrial Extracellular Matrix Gene Expression Across Contraceptive Types to Inform Tissue Sampling Strategies**
 
