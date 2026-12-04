@@ -8,7 +8,7 @@ BMEN 600: Biomedical Engineering Foundations
 Dr. Emma Farago and Dr. Junho Park  
 December 4, 2026
 
-## Research question
+## Research Question
 
 How is levonorgestrel-containing contraceptive use associated with ECM gene expression in cervical and endometrial tissue, and to what extent do matched tissue samples exhibit equivalent expression? The study evaluates whether cervical and endometrial sampling provide redundant or complementary molecular information and whether cervical sampling could serve as a less invasive alternative for a subset of ECM genes. It does not establish clinical interchangeability or causation.
 
@@ -18,7 +18,7 @@ The study uses the publicly available, RMA-normalized microarray series [GSE1377
 
 The existing source archives in `References/` are extracted automatically. Of 99 biopsies, 27 from copper-IUD users are excluded; the remaining 72 biopsies represent 42 participants. Tissue-specific analyses include 34 endometrial and 38 cervical biopsies; 30 participants have matched biopsies (9 controls, 10 COC, 11 LNG-IUS). The predefined gene panel contains 308 ECM-associated genes.
 
-## Software and execution
+## Software and Execution
 
 Use Google Colab with a Python runtime, or a local Python 3 environment with R, Rscript, limma (Bioconductor), BiocManager and openxlsx installed. No private Drive access is required. Python dependencies are listed in `requirements.txt`. Package versions are not fully pinned; numerical validation checks the resulting tables rather than requiring byte-identical exports.
 
@@ -37,7 +37,7 @@ Run in a new Python notebook:
 
 For a local installation, clone the repository, install the Python and R dependencies, then run `python run_analysis.py` from the repository root. Notebook 01 uses R; the runner executes its code via Rscript and notebooks 02–09 with Python. Outputs from each execution are retained locally in `Generated_Results/`. Run `python Validation/validate_results.py` to repeat numerical validation without recomputing the analysis.
 
-## Repository organization and file map
+## Repository Organization and File Map
 
 The following structure describes the final repository, including the existing source archives and aggregate reference files. The numbered notebooks are the final analysis workflow.
 
@@ -85,7 +85,7 @@ Group_7_BMEN_600/
     └── Expected_Outputs.md            # Manuscript figure and table mapping
 ```
 
-### Folders generated during execution
+### Folders Generated During Execution
 
 These folders are created locally when the analysis runs and are excluded from version control:
 
@@ -99,7 +99,7 @@ Group_7_BMEN_600/
 
 The aggregate reference files are retained separately from regenerated results and must not be overwritten. Participant-level intermediate files and executed notebook outputs should not be committed. Notebook 05 is supplementary; Notebook 01 generates the age-adjusted expression inputs used in the primary analyses.
 
-## Expected results
+## Expected Results
 
 All three contraceptive comparisons use the absolute log2 effect-size cutoff >0.58496 and FDR ≤0.05. Cross-tissue analyses use a common reference age of 27.43 years, retaining gene-specific age coefficients, paired t-tests and TOST with ±log2(1.25) equivalence bounds. BH correction is applied across the 308 genes within each group for each test. The corrected paired results are 0, 31 and 6 equivalent genes, and 44, 83 and 122 significantly different genes for Control, COC and LNG-IUS, respectively. Figure and table sources are listed in [Documentation/Expected_Outputs.md](Documentation/Expected_Outputs.md).
 
